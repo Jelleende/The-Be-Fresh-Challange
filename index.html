@@ -190,9 +190,28 @@ async function logout(){
 
 async function openApp(){
   document.getElementById('login').classList.add('hidden');
+
+  const {data:profile,error}=await db
+    .from('profiles')
+    .select('display_name')
+    .eq('id',currentUser.id)
+    .single();
+
+  if(error){
+    alert('Profiel laden mislukt: '+error.message);
+    return;
+  }
+
+  if(!profile.display_name || !profile.display_name.trim()){
+    document.getElementById('setup').classList.remove('hidden');
+    return;
+  }
+
+  document.getElementById('setup').classList.add('hidden');
   document.getElementById('app').classList.remove('hidden');
   showPage('dashboard');
   await loadDashboard();
+}
 }
 
 async function loadDashboard(){
