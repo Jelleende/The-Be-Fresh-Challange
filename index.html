@@ -180,7 +180,46 @@ async function login(){
   currentUser=data.user;
   await openApp();
 }
+async function completeAccount(){
+  const name=document.getElementById('displayName').value.trim();
+  const password=document.getElementById('newPassword').value;
 
+  if(!name){
+    message('setupMessage','Vul je naam in.');
+    return;
+  }
+
+  if(password.length<8){
+    message('setupMessage','Wachtwoord moet minimaal 8 tekens zijn.');
+    return;
+  }
+
+  message('setupMessage','Account opslaan...');
+
+  const {error:passwordError}=await db.auth.updateUser({
+    password:password
+  });
+
+  if(passwordError){
+    message('setupMessage','Wachtwoord instellen mislukt: '+passwordError.message);
+    return;
+  }
+
+  const {error:profileError}=await db.from('profiles')
+    .update({display_name:name})
+    .eq('id',currentUser.id);
+
+  if(profileError){
+    message('setupMessage','Naam opslaan mislukt: '+profileError.message);
+    return;
+  }
+
+  document.getElementById('setup').classList.add('hidden');
+  document.getElementById('app').classList.remove('hidden');
+  showPage('dashboard');
+  await loadDashboard();
+}
+  
 async function logout(){
   await db.auth.signOut();
   currentUser=null;
