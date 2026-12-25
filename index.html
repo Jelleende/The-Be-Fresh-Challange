@@ -49,7 +49,20 @@ nav button{flex:1}
 <button id="loginButton" onclick="login()">Inloggen</button>
 <p id="loginMessage" class="muted"></p>
 </section>
+  
+<section id="setup" class="card hidden">
+  <h2>Welkom bij Be Fresh!</h2>
+  <p>Maak je account compleet.</p>
 
+  <label>Jouw naam</label>
+  <input id="displayName" type="text" placeholder="Voor- en achternaam">
+
+  <label>Kies je wachtwoord</label>
+  <input id="newPassword" type="password" placeholder="Minimaal 8 tekens">
+
+  <button onclick="completeAccount()">Account afronden</button>
+  <p id="setupMessage" class="muted"></p>
+</section>
 <section id="app" class="hidden">
 <nav>
 <button onclick="showPage('dashboard')">Mijn dashboard</button>
