@@ -211,6 +211,33 @@ nav button {
     font-size: 36px;
   }
 }
+  .hero {
+  min-height: 260px;
+  margin: 24px auto;
+  max-width: 1100px;
+  border-radius: 20px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  padding: 35px;
+  background:
+    linear-gradient(90deg, rgba(0,0,0,.85), rgba(0,0,0,.2)),
+    url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1600') center/cover;
+  animation: heroPulse 8s ease-in-out infinite alternate;
+}
+.hero-content h2 {
+  font-size: clamp(30px, 5vw, 48px);
+  font-weight: 900;
+  margin: 0 0 12px;
+}
+.hero-content p {
+  color: #39d98a;
+  font-weight: bold;
+}
+@keyframes heroPulse {
+  from { background-position: center; }
+  to { background-position: 55% center; }
+}
 </style>
 </head>
 <body>
@@ -218,7 +245,12 @@ nav button {
 <img src="be-fresh-logo.png" alt="Be Fresh" style="width:180px; max-width:70%; height:auto;">
 <p>200 Workouts Challenge</p>
 </header>
-
+<section class="hero">
+  <div class="hero-content">
+    <h2>200 WORKOUTS.<br>ONE CHALLENGE.</h2>
+    <p>Push your limits. Stay consistent. Be Fresh.</p>
+  </div>
+</section>
 <main>
 <section id="login" class="card">
 <h2>Welkom bij Be Fresh</h2>
