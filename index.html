@@ -1,633 +1,82 @@
 <!DOCTYPE html>
 <html lang="nl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Be Fresh | 200 Challenge</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Be Fresh | 200 Workouts Challenge</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-•⁠  ⁠{
-  box-sizing: border-box;
-}
-
-:root {
-  --green: #39d98a;
-  --green-dark: #123d2c;
-  --bg: #0b100e;
-  --card: #171f1b;
-  --card-light: #202b25;
-  --text: #f3f7f4;
-  --muted: #9aa9a0;
-  --border: #2c3931;
-}
-
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--text);
-  font-family: Arial, sans-serif;
-  min-height: 100vh;
-}
-
-header {
-  background: linear-gradient(120deg,#10271d,#07120d);
-  color: white;
-  padding: 28px 24px;
-  border-bottom: 1px solid var(--border);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-}
-
-header h1 {
-  margin: 0;
-  letter-spacing: 3px;
-  font-size: 28px;
-  font-weight: 900;
-}
-
-header p {
-  color: #39d98a;
-  margin: 14px 0 0;
-  font-size: 17px;
-  font-weight: 800;
-  letter-spacing: 3px;
-  text-transform: uppercase;
-}
-
-main {
-  max-width: 900px;
-  margin: 30px auto;
-  padding: 0 16px;
-}
-
-.card {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 18px;
-  padding: 22px;
-  margin-bottom: 18px;
-  box-shadow: 0 8px 25px rgba(0,0,0,.2);
-}
-
-h2 {
-  font-size: 20px;
-  margin-top: 0;
-}
-
-label {
-  display: block;
-  margin-top: 14px;
-  color: var(--muted);
-  font-size: 13px;
-}
-
-input, select, textarea {
-  width: 100%;
-  padding: 14px;
-  margin: 7px 0 12px;
-  background: #101713;
-  color: white;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  font-size: 15px;
-}
-
-button {
-  background: var(--green);
-  color: #07130d;
-  border: 0;
-  border-radius: 10px;
-  padding: 13px 19px;
-  font-size: 14px;
-  font-weight: bold;
-  cursor: pointer;
-  transition: .2s;
-}
-
-button:hover {
-  background: #65e9a6;
-  transform: translateY(-1px);
-}
-
-button:disabled {
-  opacity: .5;
-}
-
-.secondary {
-  background: var(--card-light);
-  color: white;
-  border: 1px solid var(--border);
-}
-
-.big {
-  font-size: 42px;
-  font-weight: 800;
-  color: var(--green);
-  margin: 12px 0;
-}
-
-.muted {
-  color: var(--muted);
-  font-size: 13px;
-}
-
-.bar {
-  height: 12px;
-  background: #29352e;
-  border-radius: 20px;
-  overflow: hidden;
-  margin: 14px 0;
-}
-
-.progress {
-  height: 100%;
-  background: linear-gradient(90deg, #168b55, var(--green));
-  border-radius: 20px;
-}
-
-.stats {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-}
-
-.stat {
-  background: var(--card-light);
-  border: 1px solid var(--border);
-  border-radius: 13px;
-  padding: 17px;
-}
-
-.stat strong {
-  display: block;
-  font-size: 27px;
-  color: var(--green);
-  margin: 8px 0;
-}
-
-.workout {
-  padding: 14px 0;
-  border-bottom: 1px solid var(--border);
-}
-
-.hidden {
-  display: none !important;
-}
-
-nav {
-  display: flex;
-  gap: 9px;
-  flex-wrap: wrap;
-  margin-bottom: 18px;
-}
-
-nav button {
-  flex: 1;
-  min-width: 120px;
-}
-
-.notice {
-  padding: 12px;
-  background: var(--green-dark);
-  border-radius: 9px;
-  margin: 12px 0;
-  color: white;
-}
-
-@media (max-width: 600px) {
-  header {
-    padding: 22px 18px;
-  }
-
-  main {
-    margin: 18px auto;
-  }
-
-  .card {
-    padding: 17px;
-  }
-
-  .stats {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .big {
-    font-size: 36px;
-  }
-}
-  .hero {
-  min-height: 260px;
-  margin: 24px auto;
-  max-width: 1100px;
-  border-radius: 20px;
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  padding: 35px;
-  background:
-    linear-gradient(90deg, rgba(0,0,0,.85), rgba(0,0,0,.2)),
-    url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1600') center/cover;
-  animation: heroPulse 8s ease-in-out infinite alternate;
-}
-.hero-content h2 {
-  font-size: clamp(30px, 5vw, 48px);
-  font-weight: 900;
-  margin: 0 0 12px;
-}
-.hero-content p {
-  color: #39d98a;
-  font-weight: bold;
-}
-@keyframes heroPulse {
-  from { background-position: center; }
-  to { background-position: 55% center; }
-}
-</style>
-</head>
+*{box-sizing:border-box} :root{--green:#39d98a;--green2:#168b55;--bg:#0b100e;--card:#171f1b;--light:#202b25;--text:#f3f7f4;--muted:#9aa9a0;--border:#2c3931;--red:#ff7777}
+html,body{margin:0;width:100%;max-width:100%;overflow-x:hidden;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}body{min-height:100vh}header{background:linear-gradient(120deg,#10271d,#07120d);padding:24px 16px;text-align:center;border-bottom:1px solid var(--border)}header img{width:180px;max-width:70%;height:auto}header p{color:var(--green);font-weight:800;letter-spacing:3px;margin:12px 0 0;text-transform:uppercase}.hero{max-width:1100px;margin:20px auto;padding:30px 24px;min-height:190px;border-radius:18px;background:linear-gradient(90deg,rgba(0,0,0,.88),rgba(0,0,0,.25)),url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1400') center/cover}.hero h1{font-size:clamp(28px,5vw,46px);margin:8px 0}.hero p{color:var(--green);font-weight:bold}main{width:min(100% - 24px,960px);margin:20px auto}.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;margin:0 0 16px;min-width:0;box-shadow:0 8px 25px #0003}h2{font-size:20px;margin:0 0 14px}h3{margin:12px 0 8px}.muted{color:var(--muted);font-size:13px}.green{color:var(--green)}label{display:block;color:var(--muted);font-size:13px;margin:12px 0 5px}input,select,textarea{display:block;width:100%;max-width:100%;min-width:0;padding:12px;margin:0 0 10px;background:#101713;color:white;border:1px solid var(--border);border-radius:9px;font:inherit}input[type=file]{font-size:13px;padding:9px}textarea{min-height:75px;resize:vertical}button{background:var(--green);color:#07130d;border:0;border-radius:9px;padding:12px 16px;font-weight:bold;cursor:pointer;margin:4px 4px 4px 0}button:hover{filter:brightness(1.08)}button:disabled{opacity:.5}.secondary{background:var(--light);color:white;border:1px solid var(--border)}.danger{background:#662b2b;color:white}.nav{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}.nav button{flex:1 1 130px}.hidden{display:none!important}.big{font-size:clamp(34px,7vw,46px);font-weight:900;color:var(--green);margin:10px 0}.bar{height:11px;background:#29352e;border-radius:20px;overflow:hidden;margin:12px 0}.progress{height:100%;background:linear-gradient(90deg,var(--green2),var(--green));border-radius:20px}.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.stat{background:var(--light);border:1px solid var(--border);border-radius:12px;padding:14px;min-width:0}.stat strong{display:block;color:var(--green);font-size:25px;margin:7px 0;overflow-wrap:anywhere}.workout{padding:13px 0;border-bottom:1px solid var(--border);min-width:0}.workout:last-child{border:0}.workout a{color:var(--green);text-decoration:underline;display:inline-block;margin:8px 8px 0 0}.photos{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.photos img{width:105px;height:105px;object-fit:cover;border-radius:9px;border:1px solid var(--border)}.avatar{width:34px;height:34px;object-fit:cover;border-radius:50%;vertical-align:middle;margin-right:8px;background:var(--light)}.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.row>*{min-width:0}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.fieldgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.fieldgrid input{margin-bottom:4px}.notice{padding:11px;background:var(--green-dark,#123d2c);border-radius:9px;margin:10px 0}.record{background:var(--light);padding:11px;border-radius:10px;margin:8px 0}.clickable{cursor:pointer}.clickable:hover{border-color:var(--green)}.profile-head{display:flex;align-items:center;gap:12px}.profile-head .avatar{width:58px;height:58px}.confetti-piece{position:fixed;top:-12px;width:9px;height:14px;z-index:9999;pointer-events:none;animation:confetti-fall 2.8s linear forwards}@keyframes confetti-fall{to{transform:translateY(110vh) rotate(760deg);opacity:.15}}.pr-banner{position:fixed;left:50%;top:18px;transform:translateX(-50%);z-index:10000;background:#163d2b;border:2px solid var(--green);color:white;padding:16px 22px;border-radius:14px;box-shadow:0 10px 40px #0009;text-align:center;font-weight:900;max-width:calc(100vw - 24px)}
+@media(max-width:600px){main{width:calc(100% - 20px);margin:12px auto}.card{padding:15px;border-radius:13px}.hero{margin:10px;padding:22px 18px;border-radius:12px;min-height:150px}.stats{gap:8px}.stat{padding:11px}.stat strong{font-size:21px}.nav button{flex:1 1 40%;padding:11px 8px;font-size:12px}.fieldgrid{gap:5px}.fieldgrid input{padding:11px 8px}}
+</style></head>
 <body>
-<header>
-<img src="be-fresh-logo.png" alt="Be Fresh" style="width:180px; max-width:70%; height:auto;">
-<p>200 Workouts Challenge</p>
-</header>
-<section class="hero">
-  <div class="hero-content">
-    <h2>200 WORKOUTS.<br>ONE CHALLENGE.</h2>
-    <p>Push your limits. Stay consistent. Be Fresh.</p>
-  </div>
-</section>
+<header><img src="be-fresh-logo.png" alt="Be Fresh"><p>200 Workouts Challenge</p></header>
+<section class="hero"><h1>200 WORKOUTS.<br>ONE CHALLENGE.</h1><p>Push your limits. Stay consistent. Be Fresh.</p></section>
 <main>
-<section id="login" class="card">
-<h2>Welkom bij Be Fresh</h2>
-<p class="muted">Log in op jouw persoonlijke challenge-account.</p>
-<label>E-mailadres</label>
-<input id="email" type="email" placeholder="Jouw e-mailadres">
-<label>Wachtwoord</label>
-<input id="password" type="password" placeholder="Wachtwoord">
-<button id="loginButton" onclick="login()">Inloggen</button>
-<p id="loginMessage" class="muted"></p>
-</section>
-  
-<section id="setup" class="card hidden">
-  <h2>Welkom bij Be Fresh!</h2>
-  <p>Maak je account compleet.</p>
-
-  <label>Jouw naam</label>
-  <input id="displayName" type="text" placeholder="Voor- en achternaam">
-
-  <label>Kies je wachtwoord</label>
-  <input id="newPassword" type="password" placeholder="Minimaal 8 tekens">
-
-  <button onclick="completeAccount()">Account afronden</button>
-  <p id="setupMessage" class="muted"></p>
-</section>
-<section id="app" class="hidden">
-<nav>
-<button onclick="showPage('dashboard')">Mijn dashboard</button>
-<button onclick="showPage('leaderboard')">Deelnemers</button>
-<button class="secondary" onclick="logout()">Uitloggen</button>
-</nav>
-
-<section id="dashboard">
-<div class="card">
-<p class="muted">JOUW PERSOONLIJKE DASHBOARD</p>
-<h2 id="welcome">Welkom!</h2>
-<div class="big" id="total">0 / 200</div>
-<div class="bar"><div id="progress" class="progress"></div></div>
-<p id="remaining" class="muted">Nog 200 workouts te gaan</p>
-</div>
-
-<div class="card">
-<h2>Mijn statistieken</h2>
-<div class="stats">
-<div class="stat">Hardloopsessies<strong id="runs">0</strong><span class="muted">Aantal keer hardlopen</span></div>
-<div class="stat">Kilometers<strong id="km">0</strong><span class="muted">Totaal gelopen</span></div>
-<div class="stat">Sportschool<strong id="gym">0</strong><span class="muted">Aantal trainingen</span></div>
-<div class="stat">Zwaarste gewicht<strong id="weight">0 kg</strong><span class="muted">Geregistreerde lift</span></div>
-</div>
-</div>
-
-<div class="card">
-<h2>Workout toevoegen</h2>
-<label>Sportactiviteit</label>
-<select id="sport" onchange="toggleFields()">
-<option value="Hardlopen">Hardlopen</option>
-<option value="Sportschool">Sportschool</option>
-<option value="Voetbal">Voetbal</option>
-<option value="Fietsen">Fietsen</option>
-<option value="Wandelen">Wandelen</option>
-<option value="Overig">Overig</option>
-</select>
-<label>Datum</label>
-<input type="date" id="date">
-<div id="runFields">
-<label>Afstand in kilometers</label>
-<input type="number" id="distance" step="0.01" min="0" placeholder="Bijvoorbeeld 5.5">
-</div>
-<div id="gymFields" class="hidden">
-<label>Oefening</label>
-<input id="exercise" placeholder="Bijvoorbeeld bankdrukken">
-<label>Gewicht in kg</label>
-<input type="number" id="liftWeight" step="0.5" min="0" placeholder="Bijvoorbeeld 80">
-</div>
-<label>Duur in minuten (optioneel)</label>
-<input type="number" id="duration" min="1" placeholder="Bijvoorbeeld 45">
-<label>Screenshot van je workout (optioneel)</label>
-<input type="file" id="screenshot" accept="image/*">
-<label>Opmerking (optioneel)</label>
-<input id="notes" placeholder="Bijvoorbeeld intervaltraining">
-<button id="saveButton" onclick="addWorkout()">Workout opslaan</button>
-<p id="saveMessage" class="muted"></p>
-</div>
-
-<div class="card">
-<h2>Mijn recente workouts</h2>
-<div id="myWorkouts" class="muted">Workouts laden...</div>
-</div>
-</section>
-
-<section id="leaderboard" class="hidden">
-<div class="card">
-<h2>Be Fresh leaderboard</h2>
-<p class="muted">De gezamenlijke stand van alle deelnemers.</p>
-<div id="ranking">Laden...</div>
-</div>
-</section>
-</section>
-</main>
-
+<section id="login" class="card"><h2>Welkom bij Be Fresh</h2><p class="muted">Log in of maak een account aan.</p><label>E-mailadres</label><input id="email" type="email" autocomplete="email" placeholder="Jouw e-mailadres"><label>Wachtwoord</label><input id="password" type="password" autocomplete="current-password" placeholder="Wachtwoord"><button id="loginButton" onclick="login()">Inloggen</button><button class="secondary" onclick="signup()">Account aanmaken</button><p id="loginMessage" class="muted"></p></section>
+<section id="setup" class="card hidden"><h2>Account afronden</h2><label>Gebruikersnaam</label><input id="displayName" placeholder="Naam die zichtbaar is voor iedereen"><label>Wachtwoord (minimaal 8 tekens)</label><input id="newPassword" type="password"><button onclick="completeAccount()">Account afronden</button><p id="setupMessage" class="muted"></p></section>
+<section id="app" class="hidden"><nav class="nav"><button onclick="showPage('dashboard')">Dashboard</button><button onclick="showPage('stats')">Mijn statistieken</button><button onclick="showPage('leaderboard')">Deelnemers</button><button class="secondary" onclick="logout()">Uitloggen</button></nav>
+<section id="dashboard"><div class="card"><p class="muted">JOUW PERSOONLIJKE DASHBOARD</p><div class="profile-head"><img id="myAvatar" class="avatar" alt="Profielfoto"><div><h2 id="welcome">Welkom!</h2><span class="muted">Jouw Be Fresh challenge</span></div></div><label>Profielfoto wijzigen</label><input type="file" id="avatarFile" accept="image/*"><button class="secondary" onclick="uploadAvatar()">Foto uploaden</button><div class="big" id="total">0 / 200</div><div class="bar"><div id="progress" class="progress"></div></div><p id="remaining" class="muted"></p></div>
+<div class="card"><h2>Mijn statistieken</h2><div class="stats" id="topStats"></div><button class="secondary" onclick="showPage('stats')">Alle statistieken bekijken</button></div>
+<div class="card"><h2>Workout toevoegen</h2><label>Sportactiviteit</label><select id="sport" onchange="toggleFields()"><option>Hardlopen</option><option>Sportschool</option><option>Voetbal</option><option>Fietsen</option><option>Wandelen</option><option>Zwemmen</option><option>Overig</option></select><label>Datum</label><input type="date" id="date"><div id="distanceFields"><label>Afstand</label><div class="fieldgrid"><input type="number" id="distanceKm" min="0" placeholder="Kilometers"><input type="number" id="distanceM" min="0" max="999" placeholder="Meters"><div class="muted" style="align-self:center">km + m</div></div></div><div id="gymFields" class="hidden"><label>Oefening</label><input id="exercise" placeholder="Bijv. Bench press, squat, deadlift"><label>Gewicht in kg</label><input type="number" id="liftWeight" min="0" step="0.5" placeholder="Bijvoorbeeld 80"></div><label>Duur</label><div class="fieldgrid"><input type="number" id="hours" min="0" placeholder="Uren"><input type="number" id="minutes" min="0" max="59" placeholder="Minuten"><input type="number" id="seconds" min="0" max="59" placeholder="Seconden"></div><label>Foto's van je workout (maximaal 3)</label><input type="file" id="photos" accept="image/*" multiple><label>Opmerking</label><textarea id="notes" placeholder="Bijvoorbeeld intervaltraining"></textarea><button id="saveButton" onclick="addWorkout()">Workout opslaan</button><p id="saveMessage" class="muted"></p></div>
+<div class="card"><h2>Mijn recente workouts</h2><div id="myWorkouts" class="muted">Workouts laden...</div></div></section>
+<section id="stats" class="hidden"><div class="card"><h2>Mijn volledige statistieken</h2><div class="stats" id="allStats"></div></div><div class="card"><h2>Per sport</h2><div id="sportTiles"></div></div><div class="card"><h2>Mijn trainingen</h2><div id="allMyWorkouts"></div></div></section>
+<section id="sportDetail" class="hidden"><div class="card"><button class="secondary" onclick="showPage('stats')">← Terug naar statistieken</button><h2 id="sportTitle">Sport</h2><div class="stats" id="sportStats"></div><div id="sportWorkouts"></div></div></section>
+<section id="leaderboard" class="hidden"><div class="card"><h2>The Be Fresh Community</h2><div class="stats" id="communityStats"></div></div><div class="card"><h2>Be Fresh leaderboard</h2><div id="ranking">Laden...</div></div><div class="card"><h2>Records & Champions</h2><div id="champions"></div></div><div class="card" id="adminCard"><h2>Beheer deelnemers</h2><p class="muted">Alleen zichtbaar voor beheerders.</p><div id="adminUsers"></div></div></section>
+<section id="memberDetail" class="hidden"><div class="card"><button class="secondary" onclick="showPage('leaderboard')">← Terug naar deelnemers</button><div id="memberContent"></div></div></section>
+</section></main>
 <script>
-const SUPABASE_URL = 'https://imvtxzuktpfijcuezziz.supabase.co';
-const SUPABASE_KEY = 'sb_publishable_NyHReKUsOkNtusyS4nW4TQ_0KUAE2rJ';
-
-const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-let currentUser = null;
-
-document.getElementById('date').value =
-  new Date().toISOString().slice(0,10);
-
-function showPage(page){
-  document.getElementById('dashboard').classList.toggle('hidden',page!=='dashboard');
-  document.getElementById('leaderboard').classList.toggle('hidden',page!=='leaderboard');
-  if(page==='leaderboard') loadLeaderboard();
+const SUPABASE_URL='https://imvtxzuktpfijcuezziz.supabase.co';
+const SUPABASE_KEY='sb_publishable_NyHReKUsOkNtusyS4nW4TQ_0KUAE2rJ';
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);let currentUser=null,myProfile=null,myList=[];let profilesCache=[];let workoutsCache=[];
+const $=id=>document.getElementById(id);$('date').value=new Date().toISOString().slice(0,10);
+function msg(id,t){$(id).textContent=t}function safe(v){return String(v??'')}function km(w){return Number(w.distance_km||0)}function duration(w){return Number(w.duration_seconds||Number(w.duration_minutes||0)*60)}function fmtTime(s){s=Math.max(0,Math.round(s));return `${Math.floor(s/3600)}u ${Math.floor(s%3600/60)}m ${s%60}s`}
+function showPage(p){['dashboard','stats','sportDetail','leaderboard','memberDetail'].forEach(x=>$(x).classList.toggle('hidden',x!==p));if(p==='stats')renderStats();if(p==='leaderboard')loadLeaderboard()}
+function toggleFields(){let gym=$('sport').value==='Sportschool';$('gymFields').classList.toggle('hidden',!gym);$('distanceFields').classList.toggle('hidden',gym)}
+async function signup(){let email=$('email').value.trim(),password=$('password').value;if(!email||password.length<8){msg('loginMessage','Vul je e-mailadres en een wachtwoord van minimaal 8 tekens in.');return}msg('loginMessage','Account aanmaken...');let {data,error}=await db.auth.signUp({email,password});if(error){msg('loginMessage','Registreren mislukt: '+error.message);return}if(data.session){currentUser=data.user;$('login').classList.add('hidden');$('setup').classList.remove('hidden')}else msg('loginMessage','Account aangemaakt. Controleer je e-mail om je account te bevestigen en log daarna in.')}
+async function login(){let {data,error}=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error){msg('loginMessage','Inloggen mislukt: '+error.message);return}currentUser=data.user;await openApp()}
+async function completeAccount(){let name=$('displayName').value.trim(),pw=$('newPassword').value;if(!name){msg('setupMessage','Vul je naam in.');return}if(pw.length<8){msg('setupMessage','Wachtwoord moet minimaal 8 tekens zijn.');return}let {error:e}=await db.auth.updateUser({password:pw});if(e){msg('setupMessage',e.message);return}let {error}=await db.from('profiles').upsert({id:currentUser.id,display_name:name},{onConflict:'id'});if(error){msg('setupMessage',error.message);return}$('setup').classList.add('hidden');$('app').classList.remove('hidden');await loadDashboard()}
+async function logout(){await db.auth.signOut();currentUser=null;$('app').classList.add('hidden');$('login').classList.remove('hidden')}
+async function openApp(){$('login').classList.add('hidden');let {data,error}=await db.from('profiles').select('*').eq('id',currentUser.id).maybeSingle();if(error){msg('loginMessage','Profiel laden: '+error.message);return}myProfile=data;if(!data||!data.display_name){$('setup').classList.remove('hidden');$('app').classList.add('hidden');return}if(data.is_active===false){await db.auth.signOut();alert('Dit account is tijdelijk geblokkeerd.');return}$('setup').classList.add('hidden');$('app').classList.remove('hidden');await loadDashboard()}
+async function signed(bucket,path){if(!path)return null;let {data}=await db.storage.from(bucket).createSignedUrl(path,3600);return data?.signedUrl||null}
+async function uploadAvatar(){let f=$('avatarFile').files[0];if(!f)return alert('Kies eerst een foto.');if(!f.type.startsWith('image/')||f.size>5*1024*1024)return alert('Kies een afbeelding van maximaal 5 MB.');let ext=(f.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'')||'jpg',path=currentUser.id+'/'+crypto.randomUUID()+'.'+ext;let {error}=await db.storage.from('profile-photos').upload(path,f,{upsert:false});if(error)return alert(error.message);let old=myProfile.avatar_path;let r=await db.from('profiles').update({avatar_path:path}).eq('id',currentUser.id);if(r.error){await db.storage.from('profile-photos').remove([path]);return alert(r.error.message)}myProfile.avatar_path=path;if(old){let cleanup=await db.storage.from('profile-photos').remove([old]);if(cleanup.error)console.warn('Oude profielfoto kon niet worden verwijderd:',cleanup.error.message)}$('avatarFile').value='';await loadDashboard();msg('saveMessage','Profielfoto bijgewerkt.')}
+function photoInput(){return $('photos').files}
+function getPersonalRecord(sport,distance,secs,exercise,weight){let prior=myList.filter(w=>w.sport===sport);if(sport==='Sportschool'){let best=Math.max(0,...prior.filter(w=>(w.exercise||'').trim().toLowerCase()===(exercise||'').trim().toLowerCase()).map(w=>Number(w.weight_kg||0)));return weight>best&&weight>0?`${exercise}: ${weight} kg (vorige PR: ${best} kg)`:null}if(distance>0){let best=Math.max(0,...prior.map(km));if(distance>best)return `${sport}: ${distance.toFixed(2)} km (vorige PR: ${best.toFixed(2)} km)`}if(sport==='Hardlopen'&&distance>=1&&secs>0){let bestSpeed=Math.max(0,...prior.filter(w=>km(w)>=1&&duration(w)>0).map(w=>km(w)/duration(w)));if(!bestSpeed||distance/secs>bestSpeed)return `Nieuw snelheidsrecord ${sport}!`}return null}
+function celebratePR(detail){let banner=document.createElement('div');banner.className='pr-banner';banner.textContent='🏆 NIEUW PERSOONLIJK RECORD! 🏆 '+detail;document.body.append(banner);setTimeout(()=>banner.remove(),4200);for(let i=0;i<90;i++){let el=document.createElement('i');el.className='confetti-piece';el.style.left=Math.random()*100+'vw';el.style.background=['#39d98a','#f7d154','#ffffff','#46a5ff','#ff6b8a'][i%5];el.style.animationDelay=(Math.random()*.7)+'s';document.body.append(el);setTimeout(()=>el.remove(),3600)}}
+async function addWorkout(){let btn=$('saveButton'),paths=[];btn.disabled=true;msg('saveMessage','Workout opslaan...');try{let sport=$('sport').value,gym=sport==='Sportschool',kmPart=Number($('distanceKm').value||0),mPart=Number($('distanceM').value||0),minPart=Number($('minutes').value||0),secPart=Number($('seconds').value||0),distance=kmPart+mPart/1000,secs=Number($('hours').value||0)*3600+minPart*60+secPart,files=[...photoInput()];if(!$('date').value)throw Error('Vul een datum in.');if(kmPart<0||mPart<0||mPart>999||minPart<0||minPart>59||secPart<0||secPart>59)throw Error('Controleer kilometers, meters, minuten en seconden.');if(!gym&&distance<=0&&sport!=='Voetbal'&&sport!=='Overig')throw Error('Vul de afstand in.');if(files.length>3)throw Error('Maximaal 3 foto’s per workout.');for(let f of files){if(!f.type.startsWith('image/')||f.size>5*1024*1024)throw Error('Elke foto moet een afbeelding zijn van maximaal 5 MB.');let path=currentUser.id+'/'+crypto.randomUUID()+'-'+f.name.replace(/[^a-zA-Z0-9.-]/g,'');let up=await db.storage.from('workout-screenshots').upload(path,f);if(up.error)throw up.error;paths.push(path)}let record={user_id:currentUser.id,sport,workout_date:$('date').value,distance_km:gym?null:(distance||null),duration_minutes:secs?Math.round(secs/60):null,duration_seconds:secs||null,exercise:gym?$('exercise').value.trim()||null:null,weight_kg:gym?Number($('liftWeight').value)||null:null,screenshot_path:paths[0]||null,photo_paths:paths,notes:$('notes').value.trim()||null};if(gym&&!record.exercise)throw Error('Vul de oefening in.');let pr=getPersonalRecord(sport,distance,secs,record.exercise,record.weight_kg||0);let {error}=await db.from('workouts').insert(record);if(error)throw error;msg('saveMessage','Workout succesvol opgeslagen! 👏');playApplause();if(pr)celebratePR(pr);['distanceKm','distanceM','exercise','liftWeight','hours','minutes','seconds','notes','photos'].forEach(x=>$(x).value='');await loadDashboard()}catch(e){if(paths.length){await db.storage.from('workout-screenshots').remove(paths).catch(()=>{})}msg('saveMessage','Fout: '+e.message)}finally{btn.disabled=false}}
+function playApplause(){try{let C=window.AudioContext||window.webkitAudioContext,c=new C(),start=c.currentTime;for(let i=0;i<18;i++){let o=c.createOscillator(),g=c.createGain();o.type='triangle';o.frequency.value=500+Math.random()*900;g.gain.setValueAtTime(.0001,start+i*.13);g.gain.exponentialRampToValueAtTime(.035,start+i*.13+.02);g.gain.exponentialRampToValueAtTime(.0001,start+i*.13+.12);o.connect(g);g.connect(c.destination);o.start(start+i*.13);o.stop(start+i*.13+.13)}setTimeout(()=>c.close(),2800)}catch(e){}}
+async function loadDashboard(){let pr=await db.from('profiles').select('*').eq('id',currentUser.id).single();if(pr.error){alert(pr.error.message);return}myProfile=pr.data;$('welcome').textContent='Welkom, '+myProfile.display_name+'!';let av=await signed('profile-photos',myProfile.avatar_path);$('myAvatar').src=av||'';let q=await db.from('workouts').select('*').eq('user_id',currentUser.id).order('workout_date',{ascending:false});if(q.error){alert(q.error.message);return}myList=q.data||[];let runs=myList.filter(w=>w.sport==='Hardlopen'),gyms=myList.filter(w=>w.sport==='Sportschool'),runKm=runs.reduce((a,w)=>a+km(w),0),max=Math.max(0,...gyms.map(w=>Number(w.weight_kg||0)));$('total').textContent=myList.length+' / 200';$('progress').style.width=Math.min(100,myList.length/200*100)+'%';$('remaining').textContent=myList.length>=200?'Doel behaald! Je blijft workouts verzamelen.':'Nog '+(200-myList.length)+' workouts te gaan';let by={};myList.forEach(w=>by[w.sport]=(by[w.sport]||0)+1);let top=Object.entries(by).sort((a,b)=>b[1]-a[1]).slice(0,2);$('topStats').innerHTML=top.length?top.map(([s,n])=>`<div class="stat">${esc(s)}<strong>${n}</strong><span class="muted">Trainingen</span></div>`).join(''):'<p class="muted">Nog geen trainingen.</p>';renderWorkoutList(myList.slice(0,15),$('myWorkouts'))}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+async function renderWorkoutList(list,target){target.replaceChildren();if(!list.length){target.textContent='Nog geen workouts geregistreerd.';return}for(let w of list){let d=document.createElement('div');d.className='workout';let dist=km(w);d.innerHTML=`<strong>${esc(w.sport)}${w.sport==='Sportschool'?' · '+esc(w.exercise||'Training')+' · '+esc(w.weight_kg||0)+' kg':dist?' · '+dist.toFixed(2)+' km':''}</strong><div class="muted">${esc(w.workout_date)}${duration(w)?' · '+fmtTime(duration(w)):''}</div>${w.notes?'<div class="muted">'+esc(w.notes)+'</div>':''}`;let paths=w.photo_paths?.length?w.photo_paths:(w.screenshot_path?[w.screenshot_path]:[]);if(paths.length){let wrap=document.createElement('div');wrap.className='photos';for(let path of paths){let url=await signed('workout-screenshots',path);if(url){let a=document.createElement('a');a.href=url;a.target='_blank';let im=document.createElement('img');im.src=url;im.alt='Workoutfoto';a.append(im);wrap.append(a)}}d.append(wrap)}target.append(d)}}
+function renderStats(){let by={};myList.forEach(w=>(by[w.sport]??=[]).push(w));let run=myList.filter(w=>w.sport==='Hardlopen'),cycling=myList.filter(w=>w.sport==='Fietsen'),allDist=myList.reduce((a,w)=>a+km(w),0),totalSec=myList.reduce((a,w)=>a+duration(w),0),lift=myList.filter(w=>w.sport==='Sportschool');let stats=[['Workouts',myList.length],['Totale afstand',allDist.toFixed(1)+' km'],['Trainingstijd',fmtTime(totalSec)],['Hardloopkilometers',run.reduce((a,w)=>a+km(w),0).toFixed(1)+' km'],['Fietskilometers',cycling.reduce((a,w)=>a+km(w),0).toFixed(1)+' km'],['Lifting PR',Math.max(0,...lift.map(w=>Number(w.weight_kg||0)))+' kg']];$('allStats').innerHTML=stats.map(([a,b])=>`<div class="stat">${a}<strong>${b}</strong></div>`).join('');$('sportTiles').replaceChildren();Object.entries(by).sort((a,b)=>b[1].length-a[1].length).forEach(([s,arr])=>{let b=document.createElement('button');b.className='secondary';b.style.width='100%';b.textContent=s+' · '+arr.length+' trainingen';b.onclick=()=>openSport(s,arr);$('sportTiles').append(b)});renderWorkoutList(myList,$('allMyWorkouts'))}
+function openSport(s,arr){$('sportTitle').textContent=s;let dist=arr.reduce((a,w)=>a+km(w),0),sec=arr.reduce((a,w)=>a+duration(w),0),avg=arr.length?sec/arr.length:0;$('sportStats').innerHTML=[['Trainingen',arr.length],['Totale afstand',dist.toFixed(2)+' km'],['Totale tijd',fmtTime(sec)],['Gemiddelde duur',fmtTime(avg)]].map(([a,b])=>`<div class="stat">${a}<strong>${b}</strong></div>`).join('');renderWorkoutList(arr,$('sportWorkouts'));showPage('sportDetail')}
+async function loadLeaderboard(){let [p,w]=await Promise.all([db.from('profiles').select('id,display_name,role,is_active,avatar_path'),db.from('workouts').select('*')]);if(p.error||w.error){$('ranking').textContent=p.error?.message||w.error.message;return}profilesCache=p.data||[];workoutsCache=w.data||[];let active=profilesCache.filter(x=>x.is_active!==false),groups={};workoutsCache.forEach(x=>(groups[x.user_id]??=[]).push(x));let total=workoutsCache.length,dist=workoutsCache.reduce((a,x)=>a+km(x),0),hours=workoutsCache.reduce((a,x)=>a+duration(x),0)/3600;let run=workoutsCache.filter(x=>x.sport==='Hardlopen').reduce((a,x)=>a+km(x),0),bike=workoutsCache.filter(x=>x.sport==='Fietsen').reduce((a,x)=>a+km(x),0),swim=workoutsCache.filter(x=>x.sport==='Zwemmen').reduce((a,x)=>a+km(x),0),lift=workoutsCache.filter(x=>x.sport==='Sportschool').reduce((a,x)=>a+Number(x.weight_kg||0),0);let comm=[['Workouts',total],['Afstand',dist.toFixed(1)+' km'],['Trainingsuren',hours.toFixed(1)],['Hardloopkilometers',run.toFixed(1)+' km'],['Fietskilometers',bike.toFixed(1)+' km'],['Zwemkilometers',swim.toFixed(1)+' km'],['Kilo’s gelift',lift.toFixed(0)+' kg'],['Actieve deelnemers',active.length]];$('communityStats').innerHTML=comm.map(([a,b])=>`<div class="stat">${a}<strong>${b}</strong></div>`).join('');let ranking=active.map(x=>({...x,count:(groups[x.id]||[]).length})).sort((a,b)=>b.count-a.count);$('ranking').replaceChildren();for(let i=0;i<ranking.length;i++){let x=ranking[i],url=await signed('profile-photos',x.avatar_path),r=document.createElement('div');r.className='workout clickable';r.onclick=()=>openMember(x.id);r.innerHTML=`<div class="row"><img class="avatar" src="${url||''}"><strong>#${i+1} ${esc(x.display_name)}</strong><span class="green">${x.count} workouts</span></div><div class="bar"><div class="progress" style="width:${Math.min(100,x.count/200*100)}%"></div></div>`;$('ranking').append(r)}renderChampions(groups);$('adminCard').classList.toggle('hidden',myProfile?.role!=='admin');if(myProfile?.role==='admin')renderAdmin(active,groups)}
+function renderChampions(groups){
+ let all=workoutsCache,items=[];
+ const owner=id=>profilesCache.find(p=>p.id===id)?.display_name||'Onbekend';
+ const normExercise=v=>String(v||'').toLowerCase().replace(/[^a-z0-9]/g,'');
+ function max(label,arr,val,unit=''){let best=arr.filter(x=>val(x)>0).sort((a,b)=>val(b)-val(a))[0];if(best)items.push([label,owner(best.user_id),val(best).toFixed(2)+unit,best.workout_date]);}
+ const exerciseAliases=[['Deadlift Champ',['deadlift','dead lift']],['Legpress Champ',['legpress','leg press']],['Bench Press Champ',['benchpress','bench press']],['Squat Champ',['squat']]];
+ for(const [label,aliases] of exerciseAliases)max(label,all.filter(w=>w.sport==='Sportschool'&&aliases.includes(normExercise(w.exercise))),w=>Number(w.weight_kg||0),' kg');
+ max('Kilometerkoning',all,w=>km(w),' km');max('Langste Afstand',all,w=>km(w),' km');
+ // Zonder kilometertijden kunnen we geen echte 1 km-split bepalen; dit is het gemiddelde tempo van een volledige run.
+ const paceRuns=all.filter(w=>w.sport==='Hardlopen'&&km(w)>=1&&duration(w)>0).map(w=>({...w,paceSeconds:duration(w)/km(w)})).sort((a,b)=>a.paceSeconds-b.paceSeconds);
+ if(paceRuns[0])items.push(['Snelste gemiddelde km-tempo',owner(paceRuns[0].user_id),fmtTime(paceRuns[0].paceSeconds)+' /km',paceRuns[0].workout_date]);
+ const five=all.filter(w=>w.sport==='Hardlopen'&&km(w)>=4.9&&km(w)<=5.1&&duration(w)>0).map(w=>({...w,normalized5k:duration(w)*5/km(w)})).sort((a,b)=>a.normalized5k-b.normalized5k)[0];
+ if(five)items.push(['Geschatte snelste 5 KM',owner(five.user_id),fmtTime(five.normalized5k),five.workout_date]);
+ let runTotals={};all.filter(w=>w.sport==='Hardlopen').forEach(w=>runTotals[w.user_id]=(runTotals[w.user_id]||0)+km(w));let runBest=Object.entries(runTotals).sort((a,b)=>b[1]-a[1])[0];if(runBest)items.push(['Meeste Hardloopkilometers',owner(runBest[0]),runBest[1].toFixed(1)+' km','Totaal']);
+ let beasts=Object.entries(groups).sort((a,b)=>b[1].length-a[1].length)[0];if(beasts)items.push(['Workout Beast',owner(beasts[0]),beasts[1].length+' workouts','Totaal']);
+ let diverse=Object.entries(groups).map(([id,ws])=>[id,new Set(ws.map(x=>x.sport)).size]).sort((a,b)=>b[1]-a[1])[0];if(diverse)items.push(['Duizendpoot',owner(diverse[0]),diverse[1]+' sporten','Totaal']);
+ const mondayOf=date=>{let d=new Date(date+'T00:00:00Z');d.setUTCDate(d.getUTCDate()-((d.getUTCDay()+6)%7));return d.toISOString().slice(0,10)};
+ const today=new Date(),currentMonday=mondayOf(today.toISOString().slice(0,10));const previousMonday=new Date(currentMonday+'T00:00:00Z');previousMonday.setUTCDate(previousMonday.getUTCDate()-7);
+ const referenceWeek=all.some(w=>mondayOf(w.workout_date)===currentMonday)?currentMonday:previousMonday.toISOString().slice(0,10);
+ let streaks=Object.entries(groups).map(([id,ws])=>{let weeks=new Set(ws.map(w=>mondayOf(w.workout_date)));let cursor=new Date(referenceWeek+'T00:00:00Z'),count=0;while(weeks.has(cursor.toISOString().slice(0,10))){count++;cursor.setUTCDate(cursor.getUTCDate()-7)}return [id,count,referenceWeek]}).sort((a,b)=>b[1]-a[1]);
+ if(streaks[0]?.[1])items.push(['Consistentie-kampioen',owner(streaks[0][0]),streaks[0][1]+' weken op rij',streaks[0][2]]);
+ $('champions').innerHTML=items.map(x=>`<div class="record"><strong>${esc(x[0])}</strong><div>${esc(x[1])} · ${esc(x[2])}</div><span class="muted">${esc(x[3])}</span></div>`).join('')||'<p class="muted">Nog onvoldoende gegevens voor records.</p>';
 }
-
-function toggleFields(){
-  const sport=document.getElementById('sport').value;
-  document.getElementById('runFields').classList.toggle('hidden',sport!=='Hardlopen');
-  document.getElementById('gymFields').classList.toggle('hidden',sport!=='Sportschool');
-}
-
-function message(id,text){
-  document.getElementById(id).textContent=text;
-}
-
-async function login(){
-  const button=document.getElementById('loginButton');
-  button.disabled=true;
-  message('loginMessage','Even inloggen...');
-  const {data,error}=await db.auth.signInWithPassword({
-    email:document.getElementById('email').value,
-    password:document.getElementById('password').value
-  });
-  button.disabled=false;
-  if(error){
-    message('loginMessage','Inloggen mislukt: '+error.message);
-    return;
-  }
-  currentUser=data.user;
-  await openApp();
-}
-async function completeAccount(){
-  const name=document.getElementById('displayName').value.trim();
-  const password=document.getElementById('newPassword').value;
-
-  if(!name){
-    message('setupMessage','Vul je naam in.');
-    return;
-  }
-
-  if(password.length<8){
-    message('setupMessage','Wachtwoord moet minimaal 8 tekens zijn.');
-    return;
-  }
-
-  message('setupMessage','Account opslaan...');
-
-  const {error:passwordError}=await db.auth.updateUser({
-    password:password
-  });
-
-  if(passwordError){
-    message('setupMessage','Wachtwoord instellen mislukt: '+passwordError.message);
-    return;
-  }
-
-  const {error:profileError}=await db.from('profiles')
-    .update({display_name:name})
-    .eq('id',currentUser.id);
-
-  if(profileError){
-    message('setupMessage','Naam opslaan mislukt: '+profileError.message);
-    return;
-  }
-
-  document.getElementById('setup').classList.add('hidden');
-  document.getElementById('app').classList.remove('hidden');
-  showPage('dashboard');
-  await loadDashboard();
-}
-  
-async function logout(){
-  await db.auth.signOut();
-  currentUser=null;
-  document.getElementById('app').classList.add('hidden');
-  document.getElementById('login').classList.remove('hidden');
-}
-
-async function openApp(){
-  document.getElementById('login').classList.add('hidden');
-
-  const {data:profile,error}=await db
-    .from('profiles')
-    .select('display_name')
-    .eq('id',currentUser.id)
-    .single();
-
-  if(error){
-    alert('Profiel laden mislukt: '+error.message);
-    return;
-  }
-
-  if(!profile.display_name || !profile.display_name.trim()){
-    document.getElementById('setup').classList.remove('hidden');
-    return;
-  }
-
-  document.getElementById('setup').classList.add('hidden');
-  document.getElementById('app').classList.remove('hidden');
-  showPage('dashboard');
-  await loadDashboard();
-}
-
-async function loadDashboard(){
-  const {data:profile,error:profileError}=await db
-    .from('profiles').select('*').eq('id',currentUser.id).single();
-
-  if(profileError){
-    alert('Profiel laden mislukt: '+profileError.message);
-    return;
-  }
-
-  document.getElementById('welcome').textContent='Welkom, '+profile.display_name+'!';
-  const {data:workouts,error}=await db.from('workouts')
-    .select('*').eq('user_id',currentUser.id)
-    .order('workout_date',{ascending:false});
-
-  if(error){alert(error.message);return;}
-
-  const list=workouts||[];
-  const runs=list.filter(w=>w.sport==='Hardlopen');
-  const gym=list.filter(w=>w.sport==='Sportschool');
-  const km=runs.reduce((sum,w)=>sum+Number(w.distance_km||0),0);
-  const maxWeight=Math.max(0,...gym.map(w=>Number(w.weight_kg||0)));
-
-  document.getElementById('total').textContent=list.length+' / 200';
-  document.getElementById('progress').style.width=Math.min(list.length/200*100,100)+'%';
-  document.getElementById('remaining').textContent='Nog '+Math.max(200-list.length,0)+' workouts te gaan';
-  document.getElementById('runs').textContent=runs.length;
-  document.getElementById('km').textContent=km.toFixed(1);
-  document.getElementById('gym').textContent=gym.length;
-  document.getElementById('weight').textContent=maxWeight+' kg';
-
-  const container=document.getElementById('myWorkouts');
-  container.replaceChildren();
-
-  if(!list.length){container.textContent='Nog geen workouts geregistreerd.';return;}
-
-  for(const w of list.slice(0,15)){
-    const item=document.createElement('div');
-    item.className='workout';
-    let detail=w.sport;
-    if(w.sport==='Hardlopen') detail+=' · '+(w.distance_km||0)+' km';
-    if(w.sport==='Sportschool') detail+=' · '+(w.exercise||'Training')+' · '+(w.weight_kg||0)+' kg';
-    const title=document.createElement('strong');
-    title.textContent=detail;
-    const date=document.createElement('div');
-    date.className='muted';
-    date.textContent=w.workout_date;
-    item.append(title,date);
-    if(w.screenshot_path){
-      const {data}=await db.storage.from('workout-screenshots')
-        .createSignedUrl(w.screenshot_path,3600);
-      if(data?.signedUrl){
-        const link=document.createElement('a');
-        link.href=data.signedUrl;link.target='_blank';
-        link.textContent='Bekijk screenshot';
-        item.append(link);
-      }
-    }
-    container.append(item);
-  }
-}
-
-async function addWorkout(){
-  const button=document.getElementById('saveButton');
-  button.disabled=true;
-  message('saveMessage','Workout opslaan...');
-  const sport=document.getElementById('sport').value;
-  const file=document.getElementById('screenshot').files[0];
-  let screenshotPath=null;
-
-  try{
-    if(file){
-      if(file.size>5*1024*1024) throw new Error('Screenshot mag maximaal 5 MB zijn.');
-      if(!file.type.startsWith('image/')) throw new Error('Kies een afbeeldingsbestand.');
-      screenshotPath=currentUser.id+'/'+crypto.randomUUID()+'-'+file.name.replace(/[^a-zA-Z0-9.-]/g,'');
-      const {error}=await db.storage.from('workout-screenshots')
-        .upload(screenshotPath,file);
-      if(error) throw error;
-    }
-
-    const record={
-      user_id:currentUser.id,
-      sport,
-      workout_date:document.getElementById('date').value,
-      distance_km:sport==='Hardlopen'?(Number(document.getElementById('distance').value)||null):null,
-      duration_minutes:Number(document.getElementById('duration').value)||null,
-      exercise:sport==='Sportschool'?document.getElementById('exercise').value:null,
-      weight_kg:sport==='Sportschool'?(Number(document.getElementById('liftWeight').value)||null):null,
-      screenshot_path:screenshotPath,
-      notes:document.getElementById('notes').value||null
-    };
-
-    if(!record.workout_date) throw new Error('Vul een datum in.');
-    if(sport==='Hardlopen' && !(record.distance_km>0)) throw new Error('Vul de afstand in.');
-
-    const {error}=await db.from('workouts').insert(record);
-    if(error) throw error;
-
-    message('saveMessage','Workout succesvol opgeslagen!');
-    document.getElementById('distance').value='';
-    document.getElementById('exercise').value='';
-    document.getElementById('liftWeight').value='';
-    document.getElementById('duration').value='';
-    document.getElementById('notes').value='';
-    document.getElementById('screenshot').value='';
-    await loadDashboard();
-  }catch(error){
-    message('saveMessage','Fout: '+error.message);
-  }finally{
-    button.disabled=false;
-  }
-}
-
-async function loadLeaderboard(){
-  const target=document.getElementById('ranking');
-  target.textContent='Laden...';
-
-  const {data:profiles,error:pError}=await db.from('profiles')
-    .select('id,display_name');
-  if(pError){target.textContent=pError.message;return;}
-
-  const {data:workouts,error:wError}=await db.from('workouts')
-    .select('user_id');
-  if(wError){target.textContent=wError.message;return;}
-
-  const counts={};
-  (workouts||[]).forEach(w=>counts[w.user_id]=(counts[w.user_id]||0)+1);
-  const sorted=(profiles||[]).map(p=>({
-    name:p.display_name,
-    count:counts[p.id]||0
-  })).sort((a,b)=>b.count-a.count);
-
-  target.replaceChildren();
-  sorted.forEach((p,index)=>{
-    const row=document.createElement('div');
-    row.className='workout';
-    const name=document.createElement('strong');
-    name.textContent='#'+(index+1)+'  '+p.name;
-    const score=document.createElement('div');
-    score.className='muted';
-    score.textContent=p.count+' / 200 workouts';
-    const bar=document.createElement('div');
-    bar.className='bar';
-    const fill=document.createElement('div');
-    fill.className='progress';
-    fill.style.width=Math.min(p.count/200*100,100)+'%';
-    bar.append(fill);
-    row.append(name,score,bar);
-    target.append(row);
-  });
-}
-
-db.auth.getSession().then(({data})=>{
-  if(data.session){
-    currentUser=data.session.user;
-    openApp();
-  }
-});
-</script>
-</body>
-</html>
+async function openMember(id){let p=profilesCache.find(x=>x.id===id),ws=workoutsCache.filter(x=>x.user_id===id).sort((a,b)=>b.workout_date.localeCompare(a.workout_date));let url=await signed('profile-photos',p.avatar_path);$('memberContent').innerHTML=`<div class="profile-head"><img class="avatar" src="${url||''}"><div><h2>${esc(p.display_name)}</h2><p class="muted">${ws.length} workouts geregistreerd</p></div></div><div class="stats"><div class="stat">Afstand<strong>${ws.reduce((a,w)=>a+km(w),0).toFixed(1)} km</strong></div><div class="stat">Trainingsuren<strong>${(ws.reduce((a,w)=>a+duration(w),0)/3600).toFixed(1)}</strong></div></div><h3>Workouts</h3>`;let target=document.createElement('div');$('memberContent').append(target);await renderWorkoutList(ws,target);showPage('memberDetail')}
+function renderAdmin(active,groups){$('adminUsers').replaceChildren();profilesCache.forEach(p=>{if(p.id===currentUser.id)return;let r=document.createElement('div');r.className='workout';let b=document.createElement('button');b.className='secondary';b.textContent=p.is_active===false?'Deblokkeren':'Blokkeren';b.onclick=()=>toggleUser(p.id,p.is_active===false);let del=document.createElement('button');del.className='danger';del.textContent='Account verwijderen';del.onclick=()=>deleteUser(p.id);r.innerHTML=`<strong>${esc(p.display_name)}</strong> · ${(groups[p.id]||[]).length} workouts `;r.append(b,del);$('adminUsers').append(r)})}
+async function toggleUser(id,active){let {error}=await db.from('profiles').update({is_active:active}).eq('id',id);if(error)alert(error.message);else{alert(active?'Deelnemer gedeblokkeerd.':'Deelnemer geblokkeerd.');loadLeaderboard()}}
+async function deleteUser(id){if(!confirm('Weet je zeker dat je deze deelnemer en alle bijbehorende workouts permanent wilt verwijderen?'))return;let {data,error}=await db.functions.invoke('delete-user',{body:{user_id:id,delete_workouts:true}});if(error||data?.error){alert('Verwijderen mislukt: '+(data?.error||error.message));return}alert('Account en workouts verwijderd.');await loadLeaderboard()}
+db.auth.getSession().then(({data})=>{if(data.session){currentUser=data.session.user;openApp()}});setInterval(async()=>{if(!currentUser)return;let {data,error}=await db.from('profiles').select('is_active').eq('id',currentUser.id).maybeSingle();if(!error&&data?.is_active===false){await db.auth.signOut();currentUser=null;location.reload()}},60000);
+</script></body></html>
