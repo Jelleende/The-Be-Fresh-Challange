@@ -193,19 +193,24 @@ button{background:linear-gradient(120deg,#8bea87,#35d5b0);color:#07594d;box-shad
   box-shadow:0 5px 14px rgba(23,75,72,.07);
 }
 .podium-place.place-1{
-  min-height:205px;
+  min-height:245px;
   background:#fff3cf;
   border-color:#e8c86d;
 }
 .podium-place.place-2{
-  min-height:160px;
+  min-height:165px;
   background:#f0f3f6;
   border-color:#cbd2d9;
 }
 .podium-place.place-3{
-  min-height:130px;
+  min-height:110px;
   background:#f8e1d2;
   border-color:#d5a07c;
+}
+.podium-place > div:first-child{
+  font-size:34px;
+  line-height:1.15;
+  margin-bottom:5px;
 }
 .podium-place .avatar{
   width:50px;
@@ -224,9 +229,10 @@ button{background:linear-gradient(120deg,#8bea87,#35d5b0);color:#07594d;box-shad
 @media(max-width:420px){
   .podium{gap:6px}
   .podium-place{padding-left:4px;padding-right:4px}
-  .podium-place.place-1{min-height:180px}
+  .podium-place.place-1{min-height:215px}
   .podium-place.place-2{min-height:145px}
-  .podium-place.place-3{min-height:120px}
+  .podium-place.place-3{min-height:95px}
+  .podium-place > div:first-child{font-size:29px}
 }
 </style>
 
