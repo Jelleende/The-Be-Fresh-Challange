@@ -412,7 +412,7 @@ function makeGymRow(containerId,item={},editing=false){
  }
  function renumber(){[...setsWrap.children].forEach((el,i)=>el.querySelector('.gym-set-number').textContent=String(i+1))}
  existing.forEach((set,i)=>addSet(set,i>0));
- let addSetButton=document.createElement('button');addSetButton.type='button';addSetButton.className='secondary gym-add-set';addSetButton.textContent='＋ Set toevoegen';addSetButton.onclick=()=>addSet({},true);
+ let addSetButton=document.createElement('button');addSetButton.type='button';addSetButton.className='secondary gym-add-set';addSetButton.textContent='＋ Set toevoegen';addSetButton.onclick=()=>{let last=setsWrap.lastElementChild;let fields=last?[...last.querySelectorAll('input[type=number]')]:[];let previous=fields.length>=2?{weight_kg:fields[0].value,reps:fields[1].value}:{};addSet(previous,true)};
  row.append(title,group,el,exercise,customLabel,custom,setsTitle,setsWrap,addSetButton);
  if(wrap.children.length){let remove=document.createElement('button');remove.type='button';remove.className='danger';remove.textContent='Oefening verwijderen';remove.onclick=()=>row.remove();row.append(remove)}
  row._read=()=>{
