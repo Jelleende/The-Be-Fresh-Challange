@@ -187,7 +187,7 @@ button{background:linear-gradient(120deg,#8bea87,#35d5b0);color:#07594d;box-shad
 
 
 <style id="be-fresh-podium-sokkels">
-/* Podium in het echte leaderboardPanel: 2 links, 1 midden, 3 rechts */
+/* Podium: medaille, profielfoto, naam en workouts staan volledig BINNEN iedere sokkel. */
 #leaderboardPanel .podium{
   display:grid!important;
   grid-template-columns:repeat(3,minmax(0,1fr))!important;
@@ -203,19 +203,20 @@ button{background:linear-gradient(120deg,#8bea87,#35d5b0);color:#07594d;box-shad
   position:relative!important;
   display:flex!important;
   flex-direction:column!important;
-  justify-content:flex-end!important;
+  justify-content:flex-start!important;
   align-items:center!important;
   text-align:center!important;
   min-width:0!important;
-  padding:14px 6px 25px!important;
+  padding:9px 5px 19px!important;
+  gap:5px!important;
   border:1px solid!important;
   border-radius:17px 17px 8px 8px!important;
   box-shadow:0 7px 14px rgba(20,65,57,.10),inset 0 2px 0 rgba(255,255,255,.65)!important;
-  overflow:visible!important;
+  overflow:hidden!important;
 }
-/* Hoogtes zijn bewust ruim uit elkaar gehouden */
+/* Hoogteverschil blijft duidelijk, maar alle inhoud past in elke sokkel. */
 #leaderboardPanel .podium-place.rank-2{
-  height:155px!important;
+  height:178px!important;
   background:linear-gradient(155deg,#f8fafc,#cbd2d9)!important;
   border-color:#aeb8c2!important;
 }
@@ -225,44 +226,62 @@ button{background:linear-gradient(120deg,#8bea87,#35d5b0);color:#07594d;box-shad
   border-color:#d6a82f!important;
 }
 #leaderboardPanel .podium-place.rank-3{
-  height:115px!important;
+  height:150px!important;
   background:linear-gradient(155deg,#fff0e5,#d79a72)!important;
   border-color:#bd8059!important;
 }
-/* Duidelijke sokkel aan de onderzijde */
 #leaderboardPanel .podium-place::after{
   content:""!important;
   position:absolute!important;
-  left:-3px!important;
-  right:-3px!important;
-  bottom:-12px!important;
-  height:18px!important;
+  left:-3px!important;right:-3px!important;bottom:0!important;
+  height:12px!important;
   border-radius:0 0 12px 12px!important;
   border:1px solid rgba(80,90,90,.22)!important;
   box-shadow:0 5px 7px rgba(20,65,57,.10)!important;
+  pointer-events:none!important;
 }
 #leaderboardPanel .podium-place.rank-1::after{background:linear-gradient(180deg,#f9df88,#c99a22)!important}
 #leaderboardPanel .podium-place.rank-2::after{background:linear-gradient(180deg,#edf1f4,#9da8b2)!important}
 #leaderboardPanel .podium-place.rank-3::after{background:linear-gradient(180deg,#e9b18d,#ad704c)!important}
 #leaderboardPanel .podium-place > div:first-child{
-  font-size:clamp(38px,7vw,50px)!important;
-  line-height:1.05!important;
-  margin:0 0 8px!important;
+  flex:0 0 auto!important;
+  font-size:clamp(25px,5.8vw,36px)!important;
+  line-height:1!important;
+  margin:0!important;
 }
 #leaderboardPanel .podium-place img.avatar{
-  width:58px!important;height:58px!important;border-radius:50%!important;
-  object-fit:cover!important;margin:0 auto 8px!important;
+  flex:0 0 auto!important;
+  width:clamp(34px,8vw,50px)!important;
+  height:clamp(34px,8vw,50px)!important;
+  border-radius:50%!important;
+  object-fit:cover!important;
+  margin:0 auto!important;
 }
-#leaderboardPanel .podium-place strong{font-size:clamp(13px,2.8vw,16px)!important;overflow-wrap:anywhere!important}
-#leaderboardPanel .podium-place .muted{font-size:12px!important}
+#leaderboardPanel .podium-place strong{
+  display:block!important;
+  flex:0 0 auto!important;
+  max-width:100%!important;
+  font-size:clamp(11px,2.7vw,15px)!important;
+  line-height:1.15!important;
+  overflow-wrap:anywhere!important;
+}
+#leaderboardPanel .podium-place .muted{
+  display:block!important;
+  flex:0 0 auto!important;
+  font-size:clamp(10px,2.4vw,12px)!important;
+  line-height:1.15!important;
+  overflow-wrap:anywhere!important;
+}
 @media(max-width:600px){
   #leaderboardPanel .podium{gap:7px!important;padding:34px 2px 25px!important;min-height:265px!important}
-  #leaderboardPanel .podium-place{padding:10px 4px 22px!important}
-  #leaderboardPanel .podium-place.rank-2{height:145px!important}
+  #leaderboardPanel .podium-place{padding:8px 3px 17px!important;gap:4px!important}
+  #leaderboardPanel .podium-place.rank-2{height:168px!important}
   #leaderboardPanel .podium-place.rank-1{height:225px!important}
-  #leaderboardPanel .podium-place.rank-3{height:105px!important}
-  #leaderboardPanel .podium-place > div:first-child{font-size:38px!important}
-  #leaderboardPanel .podium-place img.avatar{width:48px!important;height:48px!important}
+  #leaderboardPanel .podium-place.rank-3{height:145px!important}
+  #leaderboardPanel .podium-place > div:first-child{font-size:29px!important}
+  #leaderboardPanel .podium-place img.avatar{width:39px!important;height:39px!important}
+  #leaderboardPanel .podium-place strong{font-size:11px!important}
+  #leaderboardPanel .podium-place .muted{font-size:10px!important}
 }
 </style>
 
