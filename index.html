@@ -522,8 +522,8 @@ async function loadLeaderboard(){
   profilesCache=p.data||[]; workoutsCache=w.data||[];
   const active=profilesCache.filter(x=>x.is_active!==false),groups={};
   workoutsCache.forEach(x=>(groups[x.user_id]??=[]).push(x));
-  const total=workoutsCache.length,dist=workoutsCache.reduce((a,x)=>a+km(x),0),hours=workoutsCache.reduce((a,x)=>a+duration(x),0)/3600;
-  const comm=[['Aantal workouts',total],['Afstand totaal',dist.toFixed(1)+' km'],['Trainingsuren',hours.toFixed(1)],['Actieve leden',active.length]];
+  const total=workoutsCache.length,dist=workoutsCache.reduce((a,x)=>a+km(x),0),hours=workoutsCache.reduce((a,x)=>a+duration(x),0)/3600,weight=workoutsCache.reduce((a,x)=>a+liftedVolume(x),0);
+  const comm=[['Aantal workouts',total],['Totaal verplaatst gewicht',Math.round(weight).toLocaleString('nl-NL')+' kg'],['Trainingsuren',hours.toFixed(1)],['Afstand totaal',dist.toFixed(1)+' km']];
   if($('communityStats')) $('communityStats').innerHTML=comm.map(([a,b])=>`<div class="stat">${a}<strong>${b}</strong></div>`).join('');
   if($('communitySportSelect')) renderCommunitySportStats();
   const alphabetical=[...active].sort((a,b)=>(a.username||a.display_name||'').localeCompare(b.username||b.display_name||'','nl'));
